@@ -12,6 +12,7 @@ import VideoPlayer from "./components/VideoPlayer"
 import QuizComponent from "./components/QuizComponent"
 import ResourcesPanel from "./components/ResourcesPanel"
 import TextContentWithTracking from "./components/TextContentWithTracking"
+import LessonBookReader from "./components/LessonBookReader"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { useCourse, useEnrollments, useProgress, useQuizResults, useRealtimeProgress, useRealtimeQuizResults, useSaveProgress, useEnrollCourse } from "@/lib/react-query/hooks"
@@ -541,6 +542,22 @@ export default function CourseLearningPage() {
     // No auto-navigation - user navigates manually via buttons/tabs
   }
 
+  // Mark the current lesson as read from the 3D book end card.
+  // Uses EaseLMS's own progress API, same payload as
+  // proceedWithLessonCompletion, without navigating away.
+  const handleMarkLessonRead = async () => {
+    if (!course) return
+    const lesson = course.lessons[currentLessonIndex]
+    if (!lesson) return
+    await saveProgressMutation.mutateAsync({
+      course_id: parseInt(id),
+      lesson_id: lesson.id,
+      completed: true,
+      completed_at: new Date().toISOString(),
+    })
+    await queryClient.refetchQueries({ queryKey: ["progress", id] })
+  }
+
   // Legacy handler for backward compatibility (used for non-mixed lessons)
   const handleLessonComplete = async () => {
     if (!course) return
@@ -999,17 +1016,25 @@ export default function CourseLearningPage() {
                           />
                         ) : (
                           <div className="w-full h-full overflow-y-auto">
-                            <div className="p-3 sm:p-4 md:p-6 select-none" onContextMenu={(e) => e.preventDefault()}>
-                              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 text-foreground">
-                                {currentLesson.title}
-                              </h1>
-                              <div 
-                                className="prose prose-sm sm:prose-base dark:prose-invert max-w-none"
-                                dangerouslySetInnerHTML={{
-                                  __html: (currentLesson as any).html || (currentLesson as any).text
-                                }}
-                              />
-                            </div>
+                            <LessonBookReader
+                              courseTitle={course.title}
+                              lessonTitle={currentLesson.title}
+                              lessonLabel={`Lesson ${currentLessonIndex + 1} of ${course.lessons.length}`}
+                              html={(currentLesson as any).html || (currentLesson as any).text || ""}
+                              lessonIndex={currentLessonIndex}
+                              alreadyRead={completedLessons.includes(currentLessonIndex)}
+                              hasPrev={currentLessonIndex > 0}
+                              hasNext={
+                                currentLessonIndex < course.lessons.length - 1 ||
+                                !!(currentLesson.quiz_questions && currentLesson.quiz_questions.length > 0) ||
+                                !!(currentLesson.resources && currentLesson.resources.length > 0)
+                              }
+                              hasQuiz={!!(currentLesson.quiz_questions && currentLesson.quiz_questions.length > 0)}
+                              onPrevLesson={handlePreviousLesson}
+                              onNextLesson={handleNextLesson}
+                              onGoToQuiz={() => setActiveTab("quiz")}
+                              onMarkRead={handleMarkLessonRead}
+                            />
                           </div>
                         )}
                       </TabsContent>
