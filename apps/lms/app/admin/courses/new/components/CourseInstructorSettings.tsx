@@ -245,7 +245,7 @@ export default function CourseInstructorSettings({
         <div className="space-y-0.5">
           <Label>Enable Instructor Settings</Label>
           <p className="text-sm text-muted-foreground">
-            Assign custom instructors to this course. If disabled, the course creator will be shown as the instructor.
+            Assign custom instructors to this book. If disabled, the book creator will be shown as the instructor.
           </p>
         </div>
         <Switch
@@ -272,7 +272,7 @@ export default function CourseInstructorSettings({
                   <DialogHeader>
                     <DialogTitle>Add New Instructor</DialogTitle>
                     <DialogDescription>
-                      Create a new instructor profile. This instructor can be assigned to multiple courses.
+                      Create a new instructor profile. This instructor can be assigned to multiple books.
                     </DialogDescription>
                   </DialogHeader>
                   <div className="space-y-4">
@@ -483,7 +483,7 @@ export default function CourseInstructorSettings({
             <AlertDialogTitle>Delete Instructor</AlertDialogTitle>
             <AlertDialogDescription>
               Are you sure you want to delete this instructor? This action cannot be undone.
-              If the instructor is assigned to courses, you'll need to remove them from those courses first.
+              If the instructor is assigned to books, you'll need to remove them from those books first.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

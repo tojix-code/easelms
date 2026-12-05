@@ -129,12 +129,12 @@ export default function InstructorDashboard() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center text-sm">
-              <BookOpen className="mr-2 h-4 w-4" /> Total Courses
+              <BookOpen className="mr-2 h-4 w-4" /> Total Books
             </CardTitle>
           </CardHeader>
           <CardContent>
             {statsError ? (
-              <p className="text-sm text-destructive">Error loading courses</p>
+              <p className="text-sm text-destructive">Error loading books</p>
             ) : (
               <p className="text-2xl font-bold">{stats?.totalCourses?.toLocaleString() || "0"}</p>
             )}

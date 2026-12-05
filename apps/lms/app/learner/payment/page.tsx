@@ -100,7 +100,7 @@ export default function PaymentPage() {
       // First, fetch course details
       const courseResponse = await fetch(`/api/courses/${courseId}`)
       if (!courseResponse.ok) {
-        throw new Error("Failed to fetch course details")
+        throw new Error("Failed to fetch book details")
       }
       const courseData = await courseResponse.json()
       setCourse(courseData.course)
@@ -187,7 +187,7 @@ export default function PaymentPage() {
 
       sessionStorage.setItem(sessionKey, 'completed')
       setStatus("success")
-      toast.success("Payment successful! You are now enrolled in this course.")
+      toast.success("Payment successful! You are now enrolled in this book.")
 
     } catch (error: any) {
       console.error("Payment processing failed:", error)
@@ -243,7 +243,7 @@ export default function PaymentPage() {
             </p>
             <div className="bg-green-50 p-4 rounded-lg">
               <p className="text-sm text-green-800">
-                A confirmation email has been sent to your inbox with the course details.
+                A confirmation email has been sent to your inbox with the book details.
               </p>
             </div>
             <Button onClick={handleStartCourse} className="w-full" size="lg">
@@ -283,7 +283,7 @@ export default function PaymentPage() {
                 className="w-full"
               >
                 <ArrowLeft className="mr-2 h-4 w-4" />
-                Back to Courses
+                Back to Books
               </Button>
             </div>
           </CardContent>

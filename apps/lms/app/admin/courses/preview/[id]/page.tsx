@@ -129,7 +129,7 @@ export default function InstructorCoursePreviewPage() {
             body: errorText,
           })
           if (response.status === 404) {
-            const errorMessage = "Course not found"
+            const errorMessage = "Book not found"
             setError(errorMessage)
             toast.error(errorMessage)
             setLoading(false)
@@ -142,7 +142,7 @@ export default function InstructorCoursePreviewPage() {
         setCourse(data.course)
       } catch (err: any) {
         console.error("Error fetching course:", err)
-        const errorMessage = err.message || "Failed to load course"
+        const errorMessage = err.message || "Failed to load book"
         setError(errorMessage)
         toast.error(errorMessage)
       } finally {
@@ -166,7 +166,7 @@ export default function InstructorCoursePreviewPage() {
     return (
       <div className="pt-4 md:pt-8">
         <div className="text-center py-8">
-          <p className="text-destructive mb-4">{error || "Course not found"}</p>
+          <p className="text-destructive mb-4">{error || "Book not found"}</p>
           <Button variant="outline" asChild>
             <Link href="/admin/courses" prefetch={true}>
               <ArrowLeft className="mr-2 h-4 w-4" />
@@ -230,20 +230,20 @@ export default function InstructorCoursePreviewPage() {
         name: inst.name || "Instructor",
         profileImage: inst.image || "/placeholder.svg?height=200&width=200",
         bio: inst.bio || "",
-        title: "Course Instructor"
+        title: "Book Instructor"
       }))
     : course?.creator ? [{
         name: course.creator.name || "Instructor",
         profileImage: course.creator.profile_image || "/placeholder.svg?height=200&width=200",
         bio: course.creator.bio || "",
         title: course.creator.user_type === "admin" || course.creator.user_type === "instructor" 
-          ? "Course Instructor" 
-          : "Course Creator"
+          ? "Book Instructor" 
+          : "Book Creator"
       }] : [{
         name: "Instructor",
         profileImage: "/placeholder.svg?height=200&width=200",
         bio: "",
-        title: "Course Instructor"
+        title: "Book Instructor"
       }]
 
   return (
@@ -354,10 +354,10 @@ export default function InstructorCoursePreviewPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
         <div className="lg:col-span-2">
-          {/* Course Overview Section */}
+          {/* Book Overview Section */}
           <Card className="mb-4 md:mb-6">
             <CardContent className="p-4 md:p-6">
-              <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-primary">Course Overview</h2>
+              <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-primary">Book Overview</h2>
               <ReadMore text={course.description || ""} maxLength={1000} className="mb-4 leading-relaxed" />
               <div className="flex flex-wrap items-center gap-2 md:gap-4 pt-4 border-t">
                 <div className="flex flex-wrap items-center gap-2 text-xs md:text-sm text-muted-foreground">
@@ -371,7 +371,7 @@ export default function InstructorCoursePreviewPage() {
 
           <Card className="mb-4 md:mb-6">
             <CardContent className="p-4 md:p-6">
-              <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-primary">Course Content</h2>
+              <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-primary">Book Content</h2>
               <Accordion type="single" collapsible className="w-full">
                 {(course.lessons || []).map((lesson, index) => {
                   const isVideoLesson = (lesson as any).url
@@ -431,7 +431,7 @@ export default function InstructorCoursePreviewPage() {
           {(course.who_is_this_for || course.whoIsThisFor) && (
             <Card className="mb-4 md:mb-6">
               <CardContent className="p-4 md:p-6">
-                <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-primary">Who this course is for:</h2>
+                <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-primary">Who this book is for:</h2>
                 <ReadMore text={course.who_is_this_for || course.whoIsThisFor || ""} maxLength={1000} className="leading-relaxed whitespace-pre-line" />
               </CardContent>
             </Card>
@@ -447,7 +447,7 @@ export default function InstructorCoursePreviewPage() {
                   <ul className="list-disc pl-4 md:pl-5 text-sm md:text-base text-muted-foreground space-y-2">
                     <li>Open heart and willingness to learn</li>
                     <li>Desire for personal and spiritual growth</li>
-                    <li>Commitment to complete the course materials</li>
+                    <li>Commitment to complete the book materials</li>
                   </ul>
                 )}
               </CardContent>

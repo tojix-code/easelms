@@ -143,14 +143,14 @@ export default function LearnersPage() {
         
         // Check if user is already enrolled (409 Conflict)
         if (response.status === 409) {
-          toast.error(`${selectedUser.name} is already enrolled in this course`)
+          toast.error(`${selectedUser.name} is already enrolled in this book`)
         } else {
           toast.error(errorMessage)
         }
         throw new Error(errorMessage)
       }
 
-      toast.success(`Enrolled ${selectedUser.name} in course`)
+      toast.success(`Enrolled ${selectedUser.name} in book`)
       setEnrollDialogOpen(false)
       setSelectedUser(null)
       setSelectedCourse("")
@@ -193,7 +193,7 @@ export default function LearnersPage() {
         <div>
           <h1 className="text-3xl font-bold text-primary mb-2">Learner Management</h1>
           <p className="text-muted-foreground">
-            View and manage all learners enrolled in courses
+            View and manage all learners enrolled in books
           </p>
         </div>
       </div>
@@ -233,7 +233,7 @@ export default function LearnersPage() {
           <CardHeader>
             <CardTitle className="flex items-center text-base">
               <Award className="mr-2 h-4 w-4" />
-              Completed Courses
+              Completed Books
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -344,14 +344,14 @@ export default function LearnersPage() {
       <Dialog open={enrollDialogOpen} onOpenChange={setEnrollDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Enroll Learner in Course</DialogTitle>
+            <DialogTitle>Enroll Learner in Book</DialogTitle>
             <DialogDescription>
-              Select a course to enroll {selectedUser?.name} in.
+              Select a book to enroll {selectedUser?.name} in.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <label className="text-sm font-medium">Select Course</label>
+              <label className="text-sm font-medium">Select Book</label>
               {coursesPending ? (
                 <div className="flex items-center justify-center py-4">
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -359,11 +359,11 @@ export default function LearnersPage() {
               ) : (
               <Select value={selectedCourse} onValueChange={setSelectedCourse}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Choose a course" />
+                  <SelectValue placeholder="Choose a book" />
                 </SelectTrigger>
                 <SelectContent>
                     {courses.length === 0 ? (
-                      <div className="p-2 text-sm text-muted-foreground">No courses available</div>
+                      <div className="p-2 text-sm text-muted-foreground">No books available</div>
                     ) : (
                       courses.map((course) => (
                     <SelectItem key={course.id} value={course.id.toString()}>

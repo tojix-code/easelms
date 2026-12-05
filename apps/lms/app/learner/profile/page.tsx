@@ -488,9 +488,9 @@ export default function LearnerProfilePage() {
                 <div className="text-center py-8 text-muted-foreground">
                   <Award className="h-12 w-12 mx-auto mb-4 opacity-50" />
                   <p>You don't have any certificates yet.</p>
-                  <p className="text-sm mt-2">Complete a course to earn your first certificate!</p>
+                  <p className="text-sm mt-2">Complete a book to earn your first certificate!</p>
                   <Link href="/learner/courses">
-                    <Button className="mt-4">Browse Courses</Button>
+                    <Button className="mt-4">Browse Books</Button>
                   </Link>
                 </div>
               )}
@@ -511,7 +511,7 @@ export default function LearnerProfilePage() {
                   <div className="space-y-1 flex-1 min-w-0">
                     <Label htmlFor="email-notifications" className="text-sm md:text-base">Email Notifications</Label>
                     <p className="text-xs md:text-sm text-muted-foreground">
-                      Receive email updates about your courses and account
+                      Receive email updates about your books and account
                     </p>
                   </div>
                   <Switch
@@ -600,7 +600,7 @@ export default function LearnerProfilePage() {
                     </SelectContent>
                   </Select>
                   <p className="text-xs md:text-sm text-muted-foreground">
-                    This currency will be used to display prices for courses.
+                    This currency will be used to display prices for books.
                   </p>
                 </div>
               </CardContent>

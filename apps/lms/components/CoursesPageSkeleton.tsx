@@ -21,7 +21,7 @@ export default function CoursesPageSkeleton() {
       {/* Tabs */}
       <Tabs defaultValue="all" className="space-y-4 md:space-y-6">
         <TabsList className="w-full overflow-x-auto flex-nowrap justify-start sm:justify-center">
-          <TabsTrigger value="all" className="flex-shrink-0">All Courses</TabsTrigger>
+          <TabsTrigger value="all" className="flex-shrink-0">All Books</TabsTrigger>
           <TabsTrigger value="enrolled" className="flex-shrink-0">Enrolled</TabsTrigger>
           <TabsTrigger value="completed" className="flex-shrink-0">Completed</TabsTrigger>
         </TabsList>

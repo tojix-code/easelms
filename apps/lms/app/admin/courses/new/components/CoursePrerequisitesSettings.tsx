@@ -40,7 +40,7 @@ export default function CoursePrerequisitesSettings({
       try {
         const response = await fetch("/api/courses?all=true")
         if (!response.ok) {
-          throw new Error("Failed to fetch courses")
+          throw new Error("Failed to fetch books")
         }
 
         const data = await response.json()
@@ -56,7 +56,7 @@ export default function CoursePrerequisitesSettings({
         setAvailableCourses(courses)
       } catch (error: any) {
         console.error("Error fetching courses:", error)
-        toast.error(error?.message || "Failed to load courses")
+        toast.error(error?.message || "Failed to load books")
       } finally {
         setLoading(false)
       }
@@ -116,7 +116,7 @@ export default function CoursePrerequisitesSettings({
       {prerequisitesEnabled && (
         <div className="space-y-4 pt-4 border-t">
           <div className="space-y-2">
-            <Label>Prerequisite Courses</Label>
+            <Label>Prerequisite Books</Label>
             <div className="flex gap-2">
               <Select 
                 value={selectedCourseId || undefined} 
@@ -126,12 +126,12 @@ export default function CoursePrerequisitesSettings({
                 <SelectTrigger className="flex-1">
                   <SelectValue placeholder={
                     loading 
-                      ? "Loading courses..." 
+                      ? "Loading books..." 
                       : availableForSelection.length === 0
                       ? (prerequisiteCourseIds.length > 0
-                          ? "All available courses are already selected"
-                          : "No courses available")
-                      : "Select a course..."
+                          ? "All available books are already selected"
+                          : "No books available")
+                      : "Select a book..."
                   } />
                 </SelectTrigger>
                 {availableForSelection.length > 0 && (

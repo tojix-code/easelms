@@ -81,13 +81,13 @@ export default function AdminCoursePreviewLearningPage() {
             router.push("/admin/courses")
             return
           }
-          throw new Error("Failed to fetch course")
+          throw new Error("Failed to fetch book")
         }
         const courseData = await courseResponse.json()
         setCourse(courseData.course)
       } catch (err: any) {
         console.error("Error fetching course:", err)
-        const errorMessage = err.message || "Failed to load course"
+        const errorMessage = err.message || "Failed to load book"
         setError(errorMessage)
         toast.error(errorMessage)
       } finally {
@@ -111,8 +111,8 @@ export default function AdminCoursePreviewLearningPage() {
     return (
       <div className="pt-4 md:pt-8 pb-[30px] md:pb-8 px-4 lg:px-6">
         <div className="flex flex-col justify-center items-center h-64 space-y-4">
-          <p className="text-destructive">{error || "Course not found"}</p>
-          <Button onClick={() => router.push("/admin/courses")}>Back to Courses</Button>
+          <p className="text-destructive">{error || "Book not found"}</p>
+          <Button onClick={() => router.push("/admin/courses")}>Back to Books</Button>
         </div>
       </div>
     )

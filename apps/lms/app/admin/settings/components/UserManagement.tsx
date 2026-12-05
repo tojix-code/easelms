@@ -158,8 +158,8 @@ export default function UserManagement() {
                 <TableRow>
                   <TableHead>Name</TableHead>
                   <TableHead>Email</TableHead>
-                  <TableHead>Enrolled Courses</TableHead>
-                  <TableHead>Completed Courses</TableHead>
+                  <TableHead>Enrolled Books</TableHead>
+                  <TableHead>Completed Books</TableHead>
                   <TableHead>Join Date</TableHead>
                   <TableHead>Actions</TableHead>
                 </TableRow>

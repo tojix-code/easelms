@@ -20,11 +20,11 @@ export default function BrandSettings() {
   const [isSaving, setIsSaving] = useState(false)
   
   const [brandSettings, setBrandSettings] = useState({
-    platformName: "EaseLMS",
-    platformDescription: "EaseLMS is a modern, open-source Learning Management System built with modern tech stack. It provides a complete solution for creating, managing, and delivering online courses with features like video lessons, interactive quizzes, progress tracking, certificates, and payment integration.",
-    logoBlack: "https://cldup.com/VQGhFU5kd6.svg",
-    logoWhite: "https://cldup.com/bwlFqC4f8I.svg",
-    favicon: "https://cldup.com/6yEKvPtX22.svg",
+    platformName: "Grantha Library",
+    platformDescription: "Grantha Library is a multilingual digital library for government schools, with e-books, educational videos, and quizzes to improve access to learning resources.",
+    logoBlack: "",
+    logoWhite: "",
+    favicon: "",
     contactEmail: "",
     appUrl: "",
     seoTitle: "",
@@ -41,11 +41,11 @@ export default function BrandSettings() {
     if (settingsData?.platformSettings) {
       const platformSettings = settingsData.platformSettings
       const loadedSettings = {
-        platformName: platformSettings.platform_name || "EaseLMS",
-        platformDescription: platformSettings.platform_description || "EaseLMS is a modern, open-source Learning Management System built with modern tech stack. It provides a complete solution for creating, managing, and delivering online courses with features like video lessons, interactive quizzes, progress tracking, certificates, and payment integration.",
-        logoBlack: platformSettings.logo_black || "https://cldup.com/VQGhFU5kd6.svg",
-        logoWhite: platformSettings.logo_white || "https://cldup.com/bwlFqC4f8I.svg",
-        favicon: platformSettings.favicon || "https://cldup.com/6yEKvPtX22.svg",
+        platformName: platformSettings.platform_name || "Grantha Library",
+        platformDescription: platformSettings.platform_description || "Grantha Library is a multilingual digital library for government schools, with e-books, educational videos, and quizzes to improve access to learning resources.",
+        logoBlack: platformSettings.logo_black || "",
+        logoWhite: platformSettings.logo_white || "",
+        favicon: platformSettings.favicon || "",
         contactEmail: platformSettings.contact_email || "",
         appUrl: platformSettings.app_url || "",
         seoTitle: platformSettings.seo_title || "",
@@ -153,7 +153,7 @@ export default function BrandSettings() {
             <Palette className="mr-2 h-5 w-5" /> Platform Branding
           </CardTitle>
               <CardDescription>
-                Customize your platform's visual identity. These settings will replace the default EaseLMS branding.
+                Customize your platform's visual identity. These settings will replace the default Grantha Library branding.
               </CardDescription>
             </div>
             {!isEditing ? (
@@ -185,7 +185,7 @@ export default function BrandSettings() {
               id="platform-name"
               value={brandSettings.platformName}
               onChange={(e) => setBrandSettings((prev) => ({ ...prev, platformName: e.target.value }))}
-              placeholder="EaseLMS"
+              placeholder="Grantha Library"
               className="max-w-md"
               disabled={!isEditing}
             />

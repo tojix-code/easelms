@@ -161,7 +161,7 @@ export default function ManageCoursesPage() {
             
             drafts.push({
               id: draftId, // Use negative ID for "new" drafts, actual ID for saved drafts
-              title: draftData.basicInfo.title || "Untitled Course",
+              title: draftData.basicInfo.title || "Untitled Book",
               description: descriptionText || "No description",
               image: validThumbnail,
               lessons: lessons,
@@ -312,10 +312,10 @@ export default function ManageCoursesPage() {
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}))
-        throw new Error(errorData.error || "Failed to delete course")
+        throw new Error(errorData.error || "Failed to delete book")
       }
 
-      toast.success("Course deleted successfully")
+      toast.success("Book deleted successfully")
       setDeleteDialogOpen(false)
       setCourseToDelete(null)
 
@@ -323,7 +323,7 @@ export default function ManageCoursesPage() {
       invalidateCourses()
     } catch (err: any) {
       console.error("Error deleting course:", err)
-      toast.error(err.message || "Failed to delete course")
+      toast.error(err.message || "Failed to delete book")
     } finally {
       setDeleting(false)
     }
@@ -371,11 +371,11 @@ export default function ManageCoursesPage() {
     }
     
     // Show only "new" drafts (negative IDs) that don't have a matching Supabase entry by title
-    // (unless the title is "Untitled Course" which might match multiple drafts)
+    // (unless the title is "Untitled Book" which might match multiple drafts)
     if (localDraft.id < 0) {
       return !supabaseDrafts.some(supabaseDraft => 
         localDraft.title === supabaseDraft.title && 
-        localDraft.title !== "Untitled Course"
+        localDraft.title !== "Untitled Book"
       )
     }
     
@@ -584,7 +584,7 @@ export default function ManageCoursesPage() {
       ) : coursesError && !hasAnyData ? (
         <div className="text-center py-12">
           <BookOpen className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-          <h3 className="text-lg font-semibold mb-2">Error loading courses</h3>
+          <h3 className="text-lg font-semibold mb-2">Error loading books</h3>
           <p className="text-sm text-muted-foreground mb-4">{coursesError.message || "Failed to load courses"}</p>
           <Button onClick={() => window.location.reload()}>Retry</Button>
         </div>
@@ -592,7 +592,7 @@ export default function ManageCoursesPage() {
         <>
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-primary mb-2">Course Management</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-primary mb-2">Book Management</h1>
           <p className="text-sm sm:text-base text-muted-foreground">
             Create, edit, and manage all courses in your learning platform
           </p>
@@ -610,7 +610,7 @@ export default function ManageCoursesPage() {
             <Input
               id="search"
               type="text"
-              placeholder="Search by course title..."
+              placeholder="Search by book title..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full min-h-[44px] text-sm sm:text-base"
@@ -642,7 +642,7 @@ export default function ManageCoursesPage() {
         </div>
         {filteredCourses.length === 0 && (
           <div className="text-center py-8 text-muted-foreground">
-            No courses found matching your filters.
+            No books found matching your filters.
           </div>
         )}
       </div>
@@ -650,11 +650,11 @@ export default function ManageCoursesPage() {
       {shouldShowEmptyState && filteredCourses.length === 0 ? (
         <div className="text-center py-12">
           <BookOpen className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-          <h3 className="text-lg font-semibold mb-2">No courses found</h3>
+          <h3 className="text-lg font-semibold mb-2">No books found</h3>
           <p className="text-sm text-muted-foreground mb-4">
             {searchTerm || statusFilter !== "all" || priceFilter !== "all"
               ? "Try adjusting your filters"
-              : "Get started by creating your first course"}
+              : "Get started by creating your first book"}
           </p>
           {(!searchTerm && statusFilter === "all" && priceFilter === "all") && (
             <Link href="/admin/courses/new">

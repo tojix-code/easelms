@@ -354,11 +354,11 @@ function NewCourseContent() {
           } else {
             const errorData = await response.json().catch(() => ({}))
             console.error("Failed to load course:", response.status, errorData)
-            toast.error(errorData.error || "Failed to load course. Please try again.")
+            toast.error(errorData.error || "Failed to load book. Please try again.")
           }
         } catch (error: any) {
           console.error("Error loading course:", error)
-          toast.error(error?.message || "Failed to load course. Please try again.")
+          toast.error(error?.message || "Failed to load book. Please try again.")
         } finally {
           setLoading(false)
         }
@@ -422,7 +422,7 @@ function NewCourseContent() {
     // Validate course title is required
     if (!currentCourseData.basicInfo.title || currentCourseData.basicInfo.title.trim() === "") {
       console.log("Validation failed: Course title is required")
-      toast.error("Course title is required. Please enter a course title before saving.")
+      toast.error("Book title is required. Please enter a book title before saving.")
       return
     }
 
@@ -522,21 +522,21 @@ function NewCourseContent() {
     const validationErrors: string[] = []
     
     if (!basicInfo.title || basicInfo.title.trim() === "") {
-      validationErrors.push("Course title is required")
+      validationErrors.push("Book title is required")
     }
     if (!basicInfo.description || basicInfo.description.trim() === "") {
-      validationErrors.push("Course description is required")
+      validationErrors.push("Book description is required")
     }
     if (!basicInfo.requirements || basicInfo.requirements.trim() === "") {
-      validationErrors.push("Course requirements are required")
+      validationErrors.push("Book requirements are required")
     }
     if (!basicInfo.whoIsThisFor || basicInfo.whoIsThisFor.trim() === "") {
-      validationErrors.push("'Who this course is for' is required")
+      validationErrors.push("'Who this book is for' is required")
     }
     
     // Validate at least one lesson exists
     if (!currentCourseData.lessons || currentCourseData.lessons.length === 0) {
-      validationErrors.push("At least one lesson is required to publish the course")
+      validationErrors.push("At least one lesson is required to publish the book")
     }
     
     // Validate lessons have required fields
@@ -584,7 +584,7 @@ function NewCourseContent() {
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}))
-        throw new Error(errorData.error || "Failed to publish course")
+        throw new Error(errorData.error || "Failed to publish book")
       }
 
       const result = await response.json()
@@ -601,13 +601,13 @@ function NewCourseContent() {
       // Invalidate courses cache to refresh course list with updated published status
       invalidateCourses()
       
-      toast.success("Course published successfully")
+      toast.success("Book published successfully")
       
       // Navigate to courses page - it will show updated course status
       router.push("/admin/courses")
     } catch (error: any) {
       console.error("Error publishing course:", error)
-      toast.error(error.message || "Failed to publish course")
+      toast.error(error.message || "Failed to publish book")
     } finally {
       setIsPublishing(false)
     }
@@ -659,7 +659,7 @@ function NewCourseContent() {
             <ArrowLeft className="h-4 w-4" />
           </Button>
           <h1 className="text-3xl font-bold text-primary">
-            {searchParams?.get("edit") ? "Edit Course" : "New Course"}
+            {searchParams?.get("edit") ? "Edit Book" : "New Book"}
           </h1>
         </div>
         <div className="space-x-2 flex items-center gap-4">

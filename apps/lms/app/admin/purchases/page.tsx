@@ -110,7 +110,7 @@ export default function AdminPurchasesPage() {
                   <div className="relative w-full sm:w-64">
                     <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
-                      placeholder="Search by course or user..."
+                      placeholder="Search by book or user..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                       className="pl-10"
@@ -136,7 +136,7 @@ export default function AdminPurchasesPage() {
                   <TableHeader>
                     <TableRow>
                       <TableHead>User</TableHead>
-                      <TableHead>Course</TableHead>
+                      <TableHead>Book</TableHead>
                       <TableHead>Amount</TableHead>
                       <TableHead>Status</TableHead>
                       <TableHead>Date</TableHead>
@@ -174,7 +174,7 @@ export default function AdminPurchasesPage() {
                             <TableCell>
                               <div className="min-w-0">
                                 <p className="font-medium truncate">{purchase.courseTitle}</p>
-                                <p className="text-xs text-muted-foreground">Course ID: {purchase.courseId}</p>
+                                <p className="text-xs text-muted-foreground">Book ID: {purchase.courseId}</p>
                               </div>
                             </TableCell>
                             <TableCell>

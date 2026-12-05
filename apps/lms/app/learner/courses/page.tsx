@@ -139,7 +139,7 @@ export default function CoursesPage() {
       <div className="pt-4 md:pt-8 pb-[30px] md:pb-8 px-4 lg:px-6">
         <div className="text-center py-12">
           <p className="text-destructive mb-4">
-            {coursesError instanceof Error ? coursesError.message : "Failed to load courses"}
+            {coursesError instanceof Error ? coursesError.message : "Failed to load books"}
           </p>
         </div>
       </div>
@@ -161,7 +161,7 @@ export default function CoursesPage() {
           <div className="flex-1 min-w-0">
             <Input
               type="text"
-              placeholder="Search courses..."
+              placeholder="Search books..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full"
@@ -252,11 +252,11 @@ export default function CoursesPage() {
             ) : (
               <div className="text-center py-12">
                 <BookOpen className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-                <h3 className="text-lg font-semibold mb-2">No enrolled courses</h3>
+                <h3 className="text-lg font-semibold mb-2">No enrolled books</h3>
                 <p className="text-sm text-muted-foreground">
                   {searchTerm
-                    ? "No enrolled courses match your search. Try adjusting your search terms."
-                    : "You haven't enrolled in any courses yet. Browse available courses to get started."}
+                    ? "No enrolled books match your search. Try adjusting your search terms."
+                    : "You haven't enrolled in any books yet. Browse available books to get started."}
                 </p>
               </div>
             )
@@ -289,11 +289,11 @@ export default function CoursesPage() {
             ) : (
               <div className="text-center py-12">
                 <BookOpen className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-                <h3 className="text-lg font-semibold mb-2">No completed courses</h3>
+                <h3 className="text-lg font-semibold mb-2">No completed books</h3>
                 <p className="text-sm text-muted-foreground">
                   {searchTerm
-                    ? "No completed courses match your search. Try adjusting your search terms."
-                    : "You haven't completed any courses yet. Continue learning to complete your enrolled courses."}
+                    ? "No completed books match your search. Try adjusting your search terms."
+                    : "You haven't completed any books yet. Continue learning to complete your enrolled books."}
                 </p>
               </div>
             )

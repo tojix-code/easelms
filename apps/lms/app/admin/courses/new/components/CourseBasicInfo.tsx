@@ -109,24 +109,24 @@ export default function CourseBasicInfo({ data, onUpdate, courseId }: CourseBasi
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <Label htmlFor="title">Course Title</Label>
+        <Label htmlFor="title">Book Title</Label>
         <Input
           id="title"
           name="title"
           value={data.title}
           onChange={handleInputChange}
-          placeholder="Enter course title"
+          placeholder="Enter book title"
         />
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="description">Course Description</Label>
+        <Label htmlFor="description">Book Description</Label>
         <Textarea
           id="description"
           name="description"
           value={data.description || ""}
           onChange={handleInputChange}
-          placeholder="Enter course description"
+          placeholder="Enter book description"
           rows={6}
         />
       </div>
@@ -138,19 +138,19 @@ export default function CourseBasicInfo({ data, onUpdate, courseId }: CourseBasi
           name="requirements"
           value={data.requirements || ""}
           onChange={handleInputChange}
-          placeholder="Enter course requirements"
+          placeholder="Enter book requirements"
           rows={4}
         />
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="whoIsThisFor">Who this course is for</Label>
+        <Label htmlFor="whoIsThisFor">Who this book is for</Label>
         <Textarea
           id="whoIsThisFor"
           name="whoIsThisFor"
           value={data.whoIsThisFor || ""}
           onChange={handleInputChange}
-          placeholder="Describe the target audience for this course"
+          placeholder="Describe the target audience for this book"
           rows={4}
         />
       </div>
@@ -158,10 +158,10 @@ export default function CourseBasicInfo({ data, onUpdate, courseId }: CourseBasi
       {/* Preview Image and Video in 2-column layout */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-2">
-          <Label>Course Thumbnail</Label>
+          <Label>Book Thumbnail</Label>
           {thumbnail && thumbnail.trim() !== "" && (
             <div className="relative w-full aspect-video rounded-lg overflow-hidden border border-border mb-2">
-              <SafeImage src={thumbnail} alt="Course thumbnail" fill className="object-cover" />
+              <SafeImage src={thumbnail} alt="Book thumbnail" fill className="object-cover" />
             </div>
           )}
           <FileUpload
@@ -179,7 +179,7 @@ export default function CourseBasicInfo({ data, onUpdate, courseId }: CourseBasi
         </div>
 
         <div className="space-y-2">
-          <Label>Course Preview Video</Label>
+          <Label>Book Preview Video</Label>
           {(() => {
             const videoUrl = uploadedVideoUrl || data.previewVideo || previewVideoInput
             const hasVideo = videoUrl && videoUrl.trim()

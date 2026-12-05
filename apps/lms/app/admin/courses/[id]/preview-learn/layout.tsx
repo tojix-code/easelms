@@ -13,7 +13,7 @@ export async function generateMetadata({
   const numericId = parseInt(idStr, 10)
 
   if (isNaN(numericId)) {
-    return generatePageMetadata("Course Preview")
+    return generatePageMetadata("Book Preview")
   }
 
   try {
@@ -25,7 +25,7 @@ export async function generateMetadata({
       .single()
 
     if (course) {
-      return generatePageMetadata("Course", {
+      return generatePageMetadata("Book", {
         courseTitle: course.title,
         description: course.description || undefined,
         image: course.image || undefined,
@@ -35,7 +35,7 @@ export async function generateMetadata({
     // If fetch fails, use default
   }
 
-  return generatePageMetadata("Course Preview")
+  return generatePageMetadata("Book Preview")
 }
 
 export default function AdminCoursePreviewLearnLayout({

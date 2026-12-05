@@ -38,7 +38,7 @@ export default function CoursePreviewModal({ course, open, onOpenChange }: Cours
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
           <DialogTitle>{course.title}</DialogTitle>
-          <DialogDescription>Course Preview</DialogDescription>
+          <DialogDescription>Book Preview</DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
           <Image

@@ -31,7 +31,7 @@ export default function CustomDomainSettings() {
               id="customDomain"
               value={customDomain}
               onChange={(e) => setCustomDomain(e.target.value)}
-              placeholder="Enter your custom domain (e.g., courses.yourbrand.com)"
+              placeholder="Enter your custom domain (e.g., books.yourbrand.com)"
             />
           </div>
           <Button onClick={handleVerifyDomain}>Verify Domain</Button>

@@ -28,7 +28,7 @@ export default function CourseEnrollmentSettings({ settings, onUpdate }: CourseE
             <div className="grid gap-1.5 leading-none">
               <Label htmlFor="free">Free</Label>
               <p className="text-sm text-muted-foreground">
-                The course is free. Registration and enrollment are required in order to access the content.
+                The book is free. Registration and enrollment are required in order to access the content.
               </p>
             </div>
           </div>
@@ -38,7 +38,7 @@ export default function CourseEnrollmentSettings({ settings, onUpdate }: CourseE
             <div className="grid gap-1.5 leading-none">
               <Label htmlFor="buy">Paid</Label>
               <p className="text-sm text-muted-foreground">
-                Students need to purchase the course (one-time fee) in order to gain access.
+                Students need to purchase the book (one-time fee) in order to gain access.
               </p>
               {settings.enrollmentMode === "buy" && (
                 <Input

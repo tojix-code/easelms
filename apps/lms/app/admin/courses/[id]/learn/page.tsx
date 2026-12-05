@@ -89,7 +89,7 @@ export default function AdminCourseLearningPage() {
             router.push("/admin/courses")
             return
           }
-          throw new Error("Failed to fetch course")
+          throw new Error("Failed to fetch book")
         }
         const courseData = await courseResponse.json()
         
@@ -110,7 +110,7 @@ export default function AdminCourseLearningPage() {
         setCourse(courseData.course)
       } catch (err: any) {
         console.error("Error fetching course:", err)
-        const errorMessage = err.message || "Failed to load course"
+        const errorMessage = err.message || "Failed to load book"
         setError(errorMessage)
         toast.error(errorMessage)
       } finally {
@@ -405,8 +405,8 @@ export default function AdminCourseLearningPage() {
     return (
       <div className="fixed inset-0 flex items-center justify-center bg-background">
         <div className="text-center space-y-4">
-          <p className="text-destructive">{error || "Course not found"}</p>
-          <Button onClick={() => router.push("/admin/courses")}>Back to Courses</Button>
+          <p className="text-destructive">{error || "Book not found"}</p>
+          <Button onClick={() => router.push("/admin/courses")}>Back to Books</Button>
         </div>
       </div>
     )
@@ -422,8 +422,8 @@ export default function AdminCourseLearningPage() {
     return (
       <div className="fixed inset-0 flex items-center justify-center bg-background">
         <div className="text-center space-y-4">
-          <p className="text-destructive">No lesson content available for this course</p>
-          <Button onClick={() => router.push("/admin/courses")}>Back to Courses</Button>
+          <p className="text-destructive">No lesson content available for this book</p>
+          <Button onClick={() => router.push("/admin/courses")}>Back to Books</Button>
         </div>
       </div>
     )
@@ -661,7 +661,7 @@ export default function AdminCourseLearningPage() {
         <div className="flex-shrink-0 w-full lg:w-[30%] border-t lg:border-t-0 lg:border-l border-border bg-card order-2 lg:order-none flex flex-col min-h-0 max-h-[35vh] sm:max-h-[45vh] md:max-h-[50vh] lg:max-h-none lg:h-full">
           <div className="flex-1 flex flex-col min-h-0 p-3 sm:p-4 md:p-5">
             <div className="mb-3 sm:mb-4 flex-shrink-0">
-              <h3 className="text-xs sm:text-sm md:text-base font-semibold mb-2 sm:mb-2.5">Course Progress</h3>
+              <h3 className="text-xs sm:text-sm md:text-base font-semibold mb-2 sm:mb-2.5">Book Progress</h3>
               <div className="space-y-2 sm:space-y-2.5">
                 <div className="flex items-center justify-between text-xs sm:text-sm">
                   <span className="text-muted-foreground">Overall Progress</span>
@@ -674,7 +674,7 @@ export default function AdminCourseLearningPage() {
               </div>
             </div>
             <div className="border-t pt-3 sm:pt-4 flex-1 flex flex-col min-h-0">
-              <h3 className="text-xs sm:text-sm md:text-base font-semibold mb-2.5 sm:mb-3 md:mb-4 flex-shrink-0">Course Content</h3>
+              <h3 className="text-xs sm:text-sm md:text-base font-semibold mb-2.5 sm:mb-3 md:mb-4 flex-shrink-0">Book Content</h3>
               <ScrollArea className="flex-1 min-h-0 w-full">
                 <div className="space-y-1.5 sm:space-y-2 md:space-y-2.5 pr-2 sm:pr-3">
                 {course.lessons.map((lesson: any, index: number) => {

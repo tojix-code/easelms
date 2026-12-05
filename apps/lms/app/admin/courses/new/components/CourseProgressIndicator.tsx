@@ -35,7 +35,7 @@ export default function CourseProgressIndicator({ courseData }: CourseProgressIn
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div className="space-y-1">
-          <h3 className="text-sm font-medium">Course Progress</h3>
+          <h3 className="text-sm font-medium">Book Progress</h3>
           <p className="text-xs text-muted-foreground">{validation.progressPercentage}% Complete</p>
         </div>
         {validation.readyToPublish && (
@@ -77,7 +77,7 @@ export default function CourseProgressIndicator({ courseData }: CourseProgressIn
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
           <AlertDescription>
-            Please fix the errors above before publishing the course.
+            Please fix the errors above before publishing the book.
           </AlertDescription>
         </Alert>
       )}

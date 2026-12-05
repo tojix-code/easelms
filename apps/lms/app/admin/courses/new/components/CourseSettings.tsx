@@ -80,7 +80,7 @@ export default function CourseSettings({ settings, onUpdate, courseId, instructo
         <div className="flex items-center justify-between">
           <div className="space-y-0.5">
             <Label>Published</Label>
-            <p className="text-sm text-muted-foreground">Make this course available to students</p>
+            <p className="text-sm text-muted-foreground">Make this book available to students</p>
           </div>
           <Switch
             checked={settings.isPublished}

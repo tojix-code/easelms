@@ -47,7 +47,7 @@ export default function CertificatePreview({
               <p className="text-lg text-muted-foreground">This is to certify that</p>
               <h3 className="text-2xl font-bold">{learnerName}</h3>
               <p className="text-lg text-muted-foreground">
-                has successfully completed the course
+                has successfully completed the book
               </p>
               <h4 className="text-xl font-semibold text-primary">{courseTitle}</h4>
             </div>

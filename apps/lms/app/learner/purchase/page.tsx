@@ -49,7 +49,7 @@ export default function PurchaseHistoryPage() {
       const response = await fetch(`/api/courses?ids=${enrolledIdsKey}`)
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}))
-        throw new Error(errorData.error || "Failed to fetch courses")
+        throw new Error(errorData.error || "Failed to fetch books")
       }
       return response.json()
     },
@@ -125,7 +125,7 @@ export default function PurchaseHistoryPage() {
                           {course && (
                             <Link href={`/learner/courses/${createCourseSlug(course.title, course.id)}`} className="flex-1 sm:flex-initial">
                               <Button variant="outline" size="sm" className="w-full sm:w-auto min-h-[44px]">
-                                View Course
+                                View Book
                               </Button>
                             </Link>
                           )}
@@ -141,7 +141,7 @@ export default function PurchaseHistoryPage() {
               <ShoppingBag className="h-12 w-12 md:h-16 md:w-16 mx-auto mb-4 opacity-50" />
               <p className="text-sm md:text-base mb-2">You don't have any purchases yet.</p>
               <Link href="/learner/courses">
-                <Button className="mt-4 min-h-[44px]">Browse Courses</Button>
+                <Button className="mt-4 min-h-[44px]">Browse Books</Button>
               </Link>
             </div>
           )}

@@ -95,7 +95,7 @@ export default function CourseSections({ sections, lessons, onChange }: CourseSe
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <Label className="text-base font-semibold">Course Sections</Label>
+          <Label className="text-base font-semibold">Book Sections</Label>
           <p className="text-sm text-muted-foreground">
             Organize lessons into sections or modules for better structure
           </p>
@@ -230,7 +230,7 @@ export default function CourseSections({ sections, lessons, onChange }: CourseSe
         <Card className="p-8 text-center">
           <p className="text-sm text-muted-foreground">No sections created yet</p>
           <p className="text-xs text-muted-foreground mt-1">
-            Sections help organize your course content into logical groups
+            Sections help organize your book content into logical groups
           </p>
         </Card>
       )}

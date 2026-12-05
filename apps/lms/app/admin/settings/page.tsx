@@ -225,7 +225,7 @@ export default function SettingsPage() {
                         </Select>
                       </div>
                       <p className="text-sm text-muted-foreground">
-                        This currency will be used as the default for courses sold on the platform. Course creators can override this for individual courses.
+                        This currency will be used as the default for books sold on the platform. Book creators can override this for individual books.
                       </p>
                     </div>
 
@@ -237,9 +237,9 @@ export default function SettingsPage() {
                       
                       <div className="flex items-center justify-between">
                         <div className="space-y-0.5">
-                          <Label htmlFor="course-enrollment-notifications">Course Enrollment Notifications</Label>
+                          <Label htmlFor="course-enrollment-notifications">Book Enrollment Notifications</Label>
                           <p className="text-sm text-muted-foreground">
-                            Send email notifications when users enroll in courses
+                            Send email notifications when users enroll in books
                           </p>
                         </div>
                         <div className="flex items-center gap-2">
@@ -253,9 +253,9 @@ export default function SettingsPage() {
 
                       <div className="flex items-center justify-between">
                         <div className="space-y-0.5">
-                          <Label htmlFor="course-completion-notifications">Course Completion Notifications</Label>
+                          <Label htmlFor="course-completion-notifications">Book Completion Notifications</Label>
                           <p className="text-sm text-muted-foreground">
-                            Send email notifications when users complete courses
+                            Send email notifications when users complete books
                           </p>
                         </div>
                         <div className="flex items-center gap-2">

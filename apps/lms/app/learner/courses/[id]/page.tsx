@@ -172,9 +172,9 @@ export default function CoursePage() {
     return (
       <div className="pt-4 md:pt-8 pb-[30px] md:pb-8 px-4 lg:px-6">
         <div className="flex flex-col justify-center items-center h-64 space-y-4">
-          <p className="text-destructive">{courseError instanceof Error ? courseError.message : "Course not found"}</p>
+          <p className="text-destructive">{courseError instanceof Error ? courseError.message : "Book not found"}</p>
           <Button asChild>
-            <Link href="/learner/courses" prefetch={true}>Back to Courses</Link>
+            <Link href="/learner/courses" prefetch={true}>Back to Books</Link>
           </Button>
         </div>
       </div>
@@ -205,9 +205,9 @@ export default function CoursePage() {
     return (
       <div className="pt-4 md:pt-8 pb-[30px] md:pb-8 px-4 lg:px-6">
         <div className="flex flex-col justify-center items-center h-64 space-y-4">
-          <p className="text-destructive">{courseError instanceof Error ? courseError.message : "Course not found"}</p>
+          <p className="text-destructive">{courseError instanceof Error ? courseError.message : "Book not found"}</p>
           <Button asChild>
-            <Link href="/learner/courses" prefetch={true}>Back to Courses</Link>
+            <Link href="/learner/courses" prefetch={true}>Back to Books</Link>
           </Button>
         </div>
       </div>
@@ -237,20 +237,20 @@ export default function CoursePage() {
         name: inst.name || "Instructor",
         profileImage: inst.image || "/placeholder.svg?height=200&width=200",
         bio: inst.bio || "",
-        title: "Course Instructor"
+        title: "Book Instructor"
       }))
     : course?.creator ? [{
     name: course.creator.name || "Instructor",
         profileImage: course.creator.profile_image || "/placeholder.svg?height=200&width=200",
     bio: course.creator.bio || "",
     title: course.creator.user_type === "admin" || course.creator.user_type === "instructor" 
-      ? "Course Instructor" 
-      : "Course Creator"
+      ? "Book Instructor" 
+      : "Book Creator"
       }] : [{
     name: "Instructor",
         profileImage: "/placeholder.svg?height=200&width=200",
     bio: "",
-    title: "Course Instructor"
+    title: "Book Instructor"
       }]
 
   // Get actual enrollment mode from course settings
@@ -337,7 +337,7 @@ export default function CoursePage() {
         // Enroll directly for free courses using React Query mutation
         try {
           await enrollCourseMutation.mutateAsync(Number.parseInt(id))
-          toast.success(`Successfully enrolled in ${course?.title || "course"}`)
+          toast.success(`Successfully enrolled in ${course?.title || "book"}`)
           // Invalidate enrollments cache to ensure fresh data (non-blocking)
           queryClient.invalidateQueries({ queryKey: ["enrollments"] })
           // Invalidate progress cache so it starts fresh for new enrollment
@@ -359,9 +359,9 @@ export default function CoursePage() {
           }
           // Check if already enrolled
           if (error?.errorData?.error === "User is already enrolled in this course") {
-            toast.error("You are already enrolled in this course")
+            toast.error("You are already enrolled in this book")
           } else {
-            toast.error(error?.errorData?.error || error?.message || "Failed to enroll in course")
+            toast.error(error?.errorData?.error || error?.message || "Failed to enroll in book")
           }
           setIsEnrolling(false)
         }
@@ -456,7 +456,7 @@ export default function CoursePage() {
             >
               <SafeImage
                 src={course?.image || "/placeholder.svg?height=400&width=600"}
-                alt={course?.title || "Course"}
+                alt={course?.title || "Book"}
                 fill
                 className="object-cover"
                 priority={true}
@@ -539,10 +539,10 @@ export default function CoursePage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
         <div className="lg:col-span-2">
-          {/* Course Overview Section */}
+          {/* Book Overview Section */}
           <Card className="mb-4 md:mb-6">
             <CardContent className="p-4 md:p-6">
-              <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-primary">Course Overview</h2>
+              <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-primary">Book Overview</h2>
               <ReadMore text={course?.description || ""} maxLength={1000} className="mb-4 leading-relaxed" />
               <div className="flex flex-wrap items-center gap-2 md:gap-4 pt-4 border-t">
                 <div className="flex flex-wrap items-center gap-2 text-xs md:text-sm text-muted-foreground">
@@ -556,7 +556,7 @@ export default function CoursePage() {
 
           <Card className="mb-4 md:mb-6">
             <CardContent className="p-4 md:p-6">
-              <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-primary">Course Content</h2>
+              <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-primary">Book Content</h2>
               <Accordion type="single" collapsible className="w-full">
                 {(course.lessons || []).map((lesson, index) => {
                   const isVideoLesson = (lesson as any).url
@@ -615,7 +615,7 @@ export default function CoursePage() {
 
           <Card className="mb-4 md:mb-6">
             <CardContent className="p-4 md:p-6">
-              <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-primary">Who this course is for:</h2>
+              <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-primary">Who this book is for:</h2>
               {course?.whoIsThisFor ? (
                 <ReadMore text={course.whoIsThisFor} maxLength={1000} className="leading-relaxed whitespace-pre-line" />
               ) : (
@@ -638,7 +638,7 @@ export default function CoursePage() {
                 <ul className="list-disc pl-4 md:pl-5 text-sm md:text-base text-muted-foreground space-y-2">
                   <li>Open heart and willingness to learn</li>
                   <li>Desire for personal and spiritual growth</li>
-                  <li>Commitment to complete the course materials</li>
+                  <li>Commitment to complete the book materials</li>
                 </ul>
               )}
             </CardContent>
@@ -701,7 +701,7 @@ export default function CoursePage() {
                           href={`/learner/courses/${createCourseSlug(prereq.title, prereq.id)}`}
                           className="text-sm text-primary hover:underline"
                         >
-                          {status === "completed" ? "View Course" : status === "in_progress" ? "Continue" : "Enroll Now"}
+                          {status === "completed" ? "View Book" : status === "in_progress" ? "Continue" : "Enroll Now"}
                         </Link>
                       </div>
                     )
@@ -738,7 +738,7 @@ export default function CoursePage() {
               >
                 <SafeImage
                   src={course?.image || "/placeholder.svg"}
-                  alt={course?.title || "Course"}
+                  alt={course?.title || "Book"}
                   fill
                   className="object-cover"
                   priority={true}

@@ -197,7 +197,7 @@ export default function PaymentSettings({
             </SelectContent>
           </Select>
           <p className="text-sm text-muted-foreground">
-            This currency will be used for your courses and payouts.
+            This currency will be used for your books and payouts.
           </p>
         </div>
 

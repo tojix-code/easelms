@@ -45,7 +45,7 @@ export default function CourseCertificateSettings({ settings, onUpdate, courseId
       <div className="flex items-center justify-between">
         <div className="space-y-0.5">
           <Label>Enable Certificate</Label>
-          <p className="text-sm text-muted-foreground">Issue certificates to students upon course completion</p>
+          <p className="text-sm text-muted-foreground">Issue certificates to students upon book completion</p>
         </div>
         <Switch
           checked={settings.certificateEnabled}
@@ -191,12 +191,12 @@ export default function CourseCertificateSettings({ settings, onUpdate, courseId
             <Textarea
               placeholder={
                 settings.certificateType === "completion"
-                  ? "e.g., This certifies that [Student Name] has completed the [Course Name]."
+                  ? "e.g., This certifies that [Student Name] has completed the [Book Name]."
                   : settings.certificateType === "participation"
-                  ? "e.g., This certifies that [Student Name] has participated in the [Course Name]."
+                  ? "e.g., This certifies that [Student Name] has participated in the [Book Name]."
                   : settings.certificateType === "achievement"
-                  ? "e.g., This certifies that [Student Name] has achieved excellence in the [Course Name]."
-                  : "e.g., This certifies that [Student Name] has completed the [Course Name]."
+                  ? "e.g., This certifies that [Student Name] has achieved excellence in the [Book Name]."
+                  : "e.g., This certifies that [Student Name] has completed the [Book Name]."
               }
               value={settings.certificateDescription}
               onChange={(e) => {
@@ -215,7 +215,7 @@ export default function CourseCertificateSettings({ settings, onUpdate, courseId
             )}
             <p className="text-sm text-muted-foreground">
               <strong>Max {DESCRIPTION_CHAR_LIMIT} characters.</strong> Placeholders count toward the limit.<br />
-              <strong>Supported placeholders:</strong> <code>[Student Name]</code>, <code>[Course Name]</code><br />
+              <strong>Supported placeholders:</strong> <code>[Student Name]</code>, <code>[Book Name]</code><br />
               Placeholders will be rendered in <strong>16pt Bold</strong>.
             </p>
           </div>
@@ -261,12 +261,12 @@ export default function CourseCertificateSettings({ settings, onUpdate, courseId
                 <div className="space-y-2">
                   <Label>Title of Signer</Label>
                   <Input
-                    placeholder="e.g., Course Instructor, Director of Education"
+                    placeholder="e.g., Book Instructor, Director of Education"
                     value={settings.signatureTitle || ""}
                     onChange={(e) => onUpdate({ ...settings, signatureTitle: e.target.value })}
                   />
                   <p className="text-sm text-muted-foreground">
-                    The title or position of the signer (e.g., Course Instructor, Director)
+                    The title or position of the signer (e.g., Book Instructor, Director)
                   </p>
                 </div>
               </div>

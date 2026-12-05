@@ -195,7 +195,7 @@ export default function LessonBuilder({ lessons, onUpdate, minimumQuizScore = 50
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h2 className="text-xl font-semibold">Course Lessons</h2>
+        <h2 className="text-xl font-semibold">Book Lessons</h2>
         <Button onClick={addNewLesson}>
           <Plus className="w-4 h-4 mr-2" /> Add Lesson
         </Button>

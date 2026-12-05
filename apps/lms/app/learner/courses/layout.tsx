@@ -2,7 +2,7 @@ import { Metadata } from "next"
 import { generatePageMetadata } from "@/lib/metadata"
 
 export async function generateMetadata(): Promise<Metadata> {
-  const metadata = await generatePageMetadata("Courses")
+  const metadata = await generatePageMetadata("Books")
   
   // Hide learner pages from search engines
   return {

@@ -22,12 +22,12 @@ function getPageNameFromPath(pathname: string): string | null {
   // Map common routes to page names
   const routeMap: Record<string, string> = {
     "/learner/dashboard": "Dashboard",
-    "/learner/courses": "Courses",
+    "/learner/courses": "Books",
     "/learner/profile": "Profile",
     "/learner/purchase": "Purchase",
     "/admin/dashboard": "Admin Dashboard",
-    "/admin/courses": "Manage Courses",
-    "/admin/courses/new": "New Course",
+    "/admin/courses": "Manage Books",
+    "/admin/courses/new": "New Book",
     "/admin/profile": "Admin Profile",
     "/admin/learners": "Learners",
     "/admin/settings": "Settings",

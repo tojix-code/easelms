@@ -118,7 +118,7 @@ function LearnerDetailsPage() {
           // Don't throw error, just show basic course info without progress
           setCourses(learner.enrolledCourses.map(id => ({
             id,
-            title: `Course ${id}`,
+            title: `Book ${id}`,
             calculatedProgress: 0
           })))
           return
@@ -187,7 +187,7 @@ function LearnerDetailsPage() {
         // Set basic course data as fallback
         setCourses(learner.enrolledCourses.map(id => ({
           id,
-          title: `Course ${id}`,
+          title: `Book ${id}`,
           calculatedProgress: 0
         })))
       }
@@ -319,7 +319,7 @@ function LearnerDetailsPage() {
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium flex items-center">
               <BookOpen className="mr-2 h-4 w-4" />
-              Enrolled Courses
+              Enrolled Books
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -360,7 +360,7 @@ function LearnerDetailsPage() {
         <TabsContent value="enrollments" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Enrolled Courses</CardTitle>
+              <CardTitle>Enrolled Books</CardTitle>
             </CardHeader>
             <CardContent>
               {enrolledCourses.length > 0 ? (
@@ -382,7 +382,7 @@ function LearnerDetailsPage() {
                         <div className="flex items-center gap-4">
                           <Link href={`/admin/courses/preview/${createCourseSlug(course.title, course.id)}`}>
                             <Button variant="outline" size="sm">
-                              View Course
+                              View Book
                             </Button>
                           </Link>
                         </div>
@@ -391,7 +391,7 @@ function LearnerDetailsPage() {
                   })}
                 </div>
               ) : (
-                <p className="text-center py-8 text-muted-foreground">No enrolled courses</p>
+                <p className="text-center py-8 text-muted-foreground">No enrolled books</p>
               )}
             </CardContent>
           </Card>
@@ -401,7 +401,7 @@ function LearnerDetailsPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Award className="h-5 w-5" />
-                  Completed Courses
+                  Completed Books
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -420,7 +420,7 @@ function LearnerDetailsPage() {
                         <div className="flex items-center gap-4">
                           <Link href={`/admin/courses/preview/${createCourseSlug(course.title, course.id)}`}>
                             <Button variant="outline" size="sm">
-                              View Course
+                              View Book
                             </Button>
                           </Link>
                         </div>
@@ -436,7 +436,7 @@ function LearnerDetailsPage() {
         <TabsContent value="progress" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Course Progress</CardTitle>
+              <CardTitle>Book Progress</CardTitle>
             </CardHeader>
             <CardContent>
               {learner.enrolledCourses.length > 0 ? (
@@ -538,7 +538,7 @@ function LearnerDetailsPage() {
                               {course && (
                                 <Link href={`/admin/courses/preview/${createCourseSlug(course.title, course.id)}`}>
                                   <Button variant="outline" size="sm">
-                                    View Course
+                                    View Book
                                   </Button>
                                 </Link>
                               )}

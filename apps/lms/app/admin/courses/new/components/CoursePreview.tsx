@@ -28,20 +28,20 @@ export default function CoursePreview({ courseData }: CoursePreviewProps) {
       <div className="aspect-video relative rounded-lg overflow-hidden">
         <SafeImage
           src={courseData.basicInfo.thumbnail || "/placeholder.svg"}
-          alt={courseData.basicInfo.title || "Course thumbnail"}
+          alt={courseData.basicInfo.title || "Book thumbnail"}
           fill
           className="object-cover"
         />
       </div>
 
       <div>
-        <h2 className="text-2xl font-bold">{courseData.basicInfo.title || "Untitled Course"}</h2>
+        <h2 className="text-2xl font-bold">{courseData.basicInfo.title || "Untitled Book"}</h2>
       </div>
 
       {courseData.basicInfo.description && (
         <Card>
           <CardHeader>
-            <CardTitle>Course Description</CardTitle>
+            <CardTitle>Book Description</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-muted-foreground whitespace-pre-wrap">
@@ -67,7 +67,7 @@ export default function CoursePreview({ courseData }: CoursePreviewProps) {
       {courseData.basicInfo.whoIsThisFor && (
         <Card>
           <CardHeader>
-            <CardTitle>Who this course is for</CardTitle>
+            <CardTitle>Who this book is for</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-muted-foreground whitespace-pre-wrap">
@@ -79,7 +79,7 @@ export default function CoursePreview({ courseData }: CoursePreviewProps) {
 
       <Card>
         <CardHeader>
-          <CardTitle>Course Content</CardTitle>
+          <CardTitle>Book Content</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">

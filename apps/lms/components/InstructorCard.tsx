@@ -15,7 +15,7 @@ interface InstructorCardProps {
 
 export default function InstructorCard({
   name,
-  title = "Course Instructor",
+  title = "Book Instructor",
   image,
   bio,
   className,

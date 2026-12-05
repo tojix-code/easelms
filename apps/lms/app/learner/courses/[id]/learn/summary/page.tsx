@@ -229,7 +229,7 @@ export default function CourseCompletionPage() {
 
   const handleDownloadCertificate = async () => {
     if (!course || !id) {
-      toast.error("Course information is not available")
+      toast.error("Book information is not available")
       return
     }
 
@@ -248,7 +248,7 @@ export default function CourseCompletionPage() {
       })
       
       if (!certificateEnabled) {
-        toast.error("Certificate is not enabled for this course")
+        toast.error("Certificate is not enabled for this book")
         setDownloadingCertificate(false)
         return
       }
@@ -259,7 +259,7 @@ export default function CourseCompletionPage() {
         const courseId = parseInt(id)
         
         if (isNaN(courseId)) {
-          throw new Error(`Invalid course ID: ${id}`)
+          throw new Error(`Invalid book ID: ${id}`)
         }
 
         const createResponse = await fetch("/api/certificates", {
@@ -327,7 +327,7 @@ export default function CourseCompletionPage() {
       <div className="pt-4 md:pt-8 pb-[30px] md:pb-8 px-4 lg:px-6">
         <div className="flex flex-col justify-center items-center h-64 space-y-4">
           <p className="text-destructive">{courseError?.message || "Failed to load completion data"}</p>
-          <Button onClick={() => router.push("/learner/courses")}>Back to Courses</Button>
+          <Button onClick={() => router.push("/learner/courses")}>Back to Books</Button>
         </div>
       </div>
     )
@@ -520,7 +520,7 @@ export default function CourseCompletionPage() {
           <CardContent className="p-4 md:p-6 pt-0">
             <div className="space-y-4">
               <p className="text-sm md:text-base text-muted-foreground">
-                Continue your learning journey! Explore more courses to expand your skills and knowledge.
+                Continue your learning journey! Explore more books to expand your skills and knowledge.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
                 <Button 
@@ -528,10 +528,10 @@ export default function CourseCompletionPage() {
                   variant="outline" 
                   className="flex-1 min-h-[44px]"
                 >
-                  View Course Again
+                  View Book Again
                 </Button>
                 <Button onClick={() => router.push("/learner/courses")} variant="outline" className="flex-1 min-h-[44px]">
-                  Browse More Courses
+                  Browse More Books
                 </Button>
                 <Button onClick={() => router.push("/learner/dashboard")} variant="outline" className="flex-1 min-h-[44px]">
                   Go to Dashboard
