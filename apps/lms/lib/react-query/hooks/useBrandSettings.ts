@@ -3,11 +3,11 @@ import { PlatformSettings } from "./useSettings"
 
 // Default brand settings (only used when no data exists at all)
 export const DEFAULT_BRAND_SETTINGS = {
-  platformName: "EaseLMS",
-  platformDescription: "EaseLMS is a modern, open-source Learning Management System built with modern tech stack. It provides a complete solution for creating, managing, and delivering online courses with features like video lessons, interactive quizzes, progress tracking, certificates, and payment integration.",
-  logoBlack: "https://cldup.com/VQGhFU5kd6.svg",
-  logoWhite: "https://cldup.com/bwlFqC4f8I.svg",
-  favicon: "https://cldup.com/6yEKvPtX22.svg",
+  platformName: "Grantha Library",
+  platformDescription: "Grantha Library is a multilingual digital library for government schools, with e-books, educational videos, and quizzes to improve access to learning resources.",
+  logoBlack: "",
+  logoWhite: "",
+  favicon: "",
 }
 
 export interface BrandSettings {

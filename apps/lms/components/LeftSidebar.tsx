@@ -12,13 +12,11 @@ import {
   User,
   Settings,
   LogOut,
-  ShoppingBag,
 } from "lucide-react"
 import Logo from "./Logo"
 import { ThemeToggle } from "./ThemeToggle"
 import { logout } from "../utils/logout"
 import CopyrightText from "./CopyrightText"
-import Indicator from "./Indicator"
 
 interface LeftSidebarProps {
   userType: "user" | "admin" | "instructor"
@@ -30,23 +28,17 @@ export default function LeftSidebar({ userType }: LeftSidebarProps) {
   // Build admin/instructor menu items
   const adminMenuItems = [
     { href: "/admin/dashboard", icon: Home, label: "Dashboard" },
-    { href: "/admin/courses", icon: BookOpen, label: "Courses" },
+    { href: "/admin/courses", icon: BookOpen, label: "Books" },
     { href: "/admin/learners", icon: Users, label: "Learners" },
   ]
-
-  // Add purchases only for admin (not instructor)
-  if (userType === "admin") {
-    adminMenuItems.push({ href: "/admin/purchases", icon: ShoppingBag, label: "Purchases" })
-  }
 
   const menuItems = {
     user: [
       { href: "/learner/dashboard", icon: Home, label: "Dashboard" },
-      { href: "/learner/courses", icon: BookOpen, label: "Courses" },
-      { href: "/learner/purchase", icon: ShoppingBag, label: "Purchase" },
+      { href: "/learner/courses", icon: BookOpen, label: "Books" },
     ],
     admin: adminMenuItems,
-    instructor: adminMenuItems, // Instructors get same menu as admin but purchases is conditionally added above
+    instructor: adminMenuItems, // Instructors get the same menu as admin
   }
 
   const bottomMenuItems = {
@@ -140,7 +132,6 @@ export default function LeftSidebar({ userType }: LeftSidebarProps) {
         </div>
         <div className="px-4 pb-4">
           <CopyrightText />
-          <Indicator />
         </div>
       </div>
     </div>

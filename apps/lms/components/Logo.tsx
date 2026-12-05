@@ -2,6 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
+import { BookOpen } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useEffect, useState } from "react"
 import { useTheme } from "./ThemeProvider"
@@ -57,8 +58,8 @@ export default function Logo({ className = "", variant = "full" }: LogoProps) {
     setImageError(false)
   }, [logoSrc])
 
-  // Show placeholder/skeleton while loading or if no logo available
-  if (!mounted || brandSettings.isLoading || !brandSettings.hasData || !logoSrc || imageError) {
+  // Show placeholder/skeleton while loading
+  if (!mounted || brandSettings.isLoading || !brandSettings.hasData) {
     return (
       <div 
         className={cn("flex items-center animate-pulse bg-muted rounded", className)} 
@@ -69,6 +70,24 @@ export default function Logo({ className = "", variant = "full" }: LogoProps) {
           width: variant === "icon" ? "32px" : "120px"
         }} 
       />
+    )
+  }
+
+  // No logo image uploaded: render the platform name as a text wordmark
+  if (!logoSrc || imageError) {
+    if (variant === "icon") {
+      return (
+        <Link href="/" className={cn("flex items-center justify-center", className)}>
+          <BookOpen className="h-6 w-6 text-primary" />
+        </Link>
+      )
+    }
+    return (
+      <Link href="/" className={cn("flex items-center", className)}>
+        <span className="text-lg font-bold tracking-tight whitespace-nowrap">
+          {platformName || "Grantha Library"}
+        </span>
+      </Link>
     )
   }
 

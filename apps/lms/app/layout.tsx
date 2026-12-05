@@ -24,8 +24,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const brandSettings = await getBrandSettings()
   const lmsUrl = getLmsUrl()
   const platformName = brandSettings.platformName || "EaseLMS"
-  const title = brandSettings.seoTitle || `${platformName} - Learning Management System`
-  const description = brandSettings.seoDescription || brandSettings.platformDescription || "Access your courses and continue learning."
+  const title = brandSettings.seoTitle || `${platformName} - Digital Library`
+  const description = brandSettings.seoDescription || brandSettings.platformDescription || "Access your books and continue reading."
   
   return {
     metadataBase: new URL(lmsUrl),

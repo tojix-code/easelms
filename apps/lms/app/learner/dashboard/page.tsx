@@ -197,7 +197,7 @@ export default function LearnerDashboard() {
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm md:text-base font-medium flex items-center">
-                <BookOpen className="mr-2 h-4 w-4 flex-shrink-0" /> Courses in Progress
+                <BookOpen className="mr-2 h-4 w-4 flex-shrink-0" /> Books in Progress
               </CardTitle>
             </CardHeader>
             <CardContent className="p-4 md:p-6">
@@ -207,7 +207,7 @@ export default function LearnerDashboard() {
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm md:text-base font-medium flex items-center">
-                <Award className="mr-2 h-4 w-4 flex-shrink-0" /> Completed Courses
+                <Award className="mr-2 h-4 w-4 flex-shrink-0" /> Completed Books
               </CardTitle>
             </CardHeader>
             <CardContent className="p-4 md:p-6">
@@ -219,7 +219,7 @@ export default function LearnerDashboard() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
           <Card>
             <CardHeader className="p-4 md:p-6 pb-3 md:pb-4">
-              <CardTitle className="text-base md:text-lg">Continue Learning</CardTitle>
+              <CardTitle className="text-base md:text-lg">Continue Reading</CardTitle>
             </CardHeader>
             <CardContent className="p-4 md:p-6 pt-0">
               {coursesInProgress.length > 0 ? (
@@ -240,14 +240,14 @@ export default function LearnerDashboard() {
                   ))}
                 </div>
               ) : (
-                <p className="text-muted-foreground text-sm md:text-base">No courses in progress</p>
+                <p className="text-muted-foreground text-sm md:text-base">No books in progress</p>
               )}
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="p-4 md:p-6 pb-3 md:pb-4">
-              <CardTitle className="text-base md:text-lg">Recommended Courses</CardTitle>
+              <CardTitle className="text-base md:text-lg">Recommended Books</CardTitle>
             </CardHeader>
             <CardContent className="p-4 md:p-6 pt-0">
               {recommendedCourses.length > 0 ? (
@@ -275,7 +275,7 @@ export default function LearnerDashboard() {
                   ))}
                 </div>
               ) : (
-                <p className="text-muted-foreground text-sm md:text-base">No recommended courses available</p>
+                <p className="text-muted-foreground text-sm md:text-base">No recommended books available</p>
               )}
             </CardContent>
           </Card>

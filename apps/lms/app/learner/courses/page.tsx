@@ -153,7 +153,7 @@ export default function CoursesPage() {
       ) : (
         <>
       <div className="flex items-center mb-4 md:mb-6">
-        <h1 className="text-2xl md:text-3xl font-bold text-primary">Courses</h1>
+        <h1 className="text-2xl md:text-3xl font-bold text-primary">Books</h1>
       </div>
 
       <div className="mb-4 md:mb-6 space-y-4">
@@ -187,7 +187,7 @@ export default function CoursesPage() {
 
       <Tabs defaultValue="all" className="space-y-4 md:space-y-6">
         <TabsList className="w-full overflow-x-auto flex-nowrap justify-start sm:justify-center">
-          <TabsTrigger value="all" className="flex-shrink-0 text-xs sm:text-sm md:text-base px-3 sm:px-4">All Courses</TabsTrigger>
+          <TabsTrigger value="all" className="flex-shrink-0 text-xs sm:text-sm md:text-base px-3 sm:px-4">All Books</TabsTrigger>
           <TabsTrigger value="enrolled" className="flex-shrink-0 text-xs sm:text-sm md:text-base px-3 sm:px-4">Enrolled</TabsTrigger>
           <TabsTrigger value="completed" className="flex-shrink-0 text-xs sm:text-sm md:text-base px-3 sm:px-4">Completed</TabsTrigger>
         </TabsList>
@@ -216,11 +216,11 @@ export default function CoursesPage() {
           ) : (
             <div className="text-center py-12">
               <BookOpen className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-              <h3 className="text-lg font-semibold mb-2">No courses available</h3>
+              <h3 className="text-lg font-semibold mb-2">No books available</h3>
               <p className="text-sm text-muted-foreground">
                 {searchTerm
-                  ? "No courses match your search. Try adjusting your search terms."
-                  : "There are currently no published courses available. Check back later for new courses."}
+                  ? "No books match your search. Try adjusting your search terms."
+                  : "There are currently no published books available. Check back later for new books."}
               </p>
             </div>
           )}

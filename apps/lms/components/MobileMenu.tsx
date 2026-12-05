@@ -13,7 +13,6 @@ import {
   HelpCircle,
   Settings,
   LogOut,
-  ShoppingBag,
 } from "lucide-react"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Button } from "@/components/ui/button"
@@ -44,17 +43,17 @@ export default function MobileMenu({ userType, user }: MobileMenuProps) {
   const menuItems = {
     user: [
       { href: "/learner/dashboard", icon: Home, label: "Home" },
-      { href: "/learner/courses", icon: BookOpen, label: "Courses" },
+      { href: "/learner/courses", icon: BookOpen, label: "Books" },
       { href: "/learner/profile", icon: User, label: "Profile" },
     ],
     admin: [
       { href: "/admin/dashboard", icon: Home, label: "Home" },
-      { href: "/admin/courses", icon: BookOpen, label: "Courses" },
+      { href: "/admin/courses", icon: BookOpen, label: "Books" },
       { href: "/admin/profile", icon: User, label: "Profile" },
     ],
     instructor: [
       { href: "/admin/dashboard", icon: Home, label: "Home" },
-      { href: "/admin/courses", icon: BookOpen, label: "Courses" },
+      { href: "/admin/courses", icon: BookOpen, label: "Books" },
       { href: "/admin/profile", icon: User, label: "Profile" },
     ],
   }
@@ -65,11 +64,6 @@ export default function MobileMenu({ userType, user }: MobileMenuProps) {
     { href: "https://t.me/enyosam", label: "Support", icon: HelpCircle, external: true },
   ]
 
-  // Add purchases only for admin (not instructor)
-  if (userType === "admin") {
-    adminSidebarItems.push({ href: "/admin/purchases", label: "Purchases", icon: ShoppingBag })
-  }
-
   // Add settings only for admin (not instructor)
   if (userType === "admin") {
     adminSidebarItems.push({ href: "/admin/settings", label: "Settings", icon: Settings })
@@ -79,7 +73,6 @@ export default function MobileMenu({ userType, user }: MobileMenuProps) {
 
   const sidebarItems = {
     user: [
-      { href: "/learner/purchase", label: "Purchase", icon: ShoppingBag },
       { href: "#", label: "Log Out", icon: LogOut, isLogout: true },
     ],
     admin: adminSidebarItems,
